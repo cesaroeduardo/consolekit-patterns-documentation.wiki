@@ -1,4 +1,4 @@
-# #1 Padrão de Criação com Sucesso
+# #1 **Padrão de Criação com Sucesso**
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
 
@@ -79,4 +79,4 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 ---
 
-# #2 Outro Padrão
+# **#2 Outro Padrão**
