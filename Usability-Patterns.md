@@ -79,4 +79,82 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 ---
 
-# #2 Outro Padrão
+# #2 Padrão de Ordenação de Colunas da Tabela
+
+> Define a ordem e a presença de colunas em tabelas de entidades, adotando um layout consistente para facilitar a busca, comparação e a navegação dos usuários.
+
+## Sobre
+Este padrão estabelece a sequência recomendada de colunas para tabelas de entidades no sistema. Uma organização padronizada das colunas reduz o tempo de busca, diminui erros, aumenta a previsibilidade e melhora a experiência de navegação dos usuários em listas e tabelas.
+
+**Contexto & Problema**  
+Usuários enfrentam inconsistências e confusão quando a disposição das colunas varia entre listas semelhantes. Manter uma ordem fixa e intuitiva das colunas acelera a localização de informações, facilita o entendimento dos dados exibidos e ajuda na execução de ações relacionadas.
+
+**Quando Usar**
+- Em qualquer tabela ou grade de entidades apresentando informações detalhadas para busca, filtragem ou gestão de dados.
+- Especialmente valioso em listagens administrativas, dashboards e visões de gerenciamento.
+
+**Exemplo Visual**
+<img width="899" height="488" alt="Tabela - Ordenação Padrão de Colunas" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
+
+
+## Comportamento Esperado
+
+1. **Ordem padrão das colunas:**
+   - ID
+   - Name
+   - Description
+   - [Other Columns] *(quando aplicável, para entidades que possuem outros dados)*
+   - Last Editor
+   - Last Modified
+   - Status
+   - Actions
+2. **Colunas fixas à esquerda:** ID, Name e Description são sempre as primeiras, não devem ser rearranjadas pelo usuário.
+3. **Colunas de ação à direita:** Actions deve ser a última coluna da tabela, facilitando identificação e acesso rápido às operações permitidas.
+4. **Consistência entre componentes:** Listas com entidades semelhantes devem seguir este padrão.
+5. **Personalização restrita:** Caso a personalização de colunas seja permitida, a ordem padrão deve ser sempre o estado inicial e possível de ser restaurada.
+6. **Colunas opcionais:** [Variables] pode ser omitida se não aplicável à entidade.
+
+**Pseudocódigo**
+
+    const TABLE_COLUMNS = [
+        { key: 'id', label: 'ID', fixed: true },
+        { key: 'name', label: 'Name', fixed: true },
+        { key: 'description', label: 'Description', fixed: true },
+        { key: 'variables', label: 'Variables', optional: true },
+        { key: 'lastEditor', label: 'Last Editor' },
+        { key: 'lastModified', label: 'Last Modified' },
+        { key: 'status', label: 'Status' },
+        { key: 'actions', label: 'Actions', fixed: 'end' }
+    ];
+
+    function renderTable(data, columns = TABLE_COLUMNS) {
+        // Garante ordem correta e presença dos campos obrigatórios
+        displayHeader(columns.filter(col => !col.optional || dataHasVariables(data)));
+        displayRows(data, columns.filter(col => !col.optional || dataHasVariables(data)));
+    }
+
+## Boas Práticas
+
+- Utilize sempre a ordem padrão para todas as tabelas de entidades.
+- Fixe colunas essenciais (ID, Name, Description) para fácil visualização.
+- Actions deve ser facilmente acessível, posicionada na extremidade direita.
+- Utilize nomes curtos e intuitivos para os rótulos das colunas.
+- Nos casos de tabelas extensas, permita rolagem horizontal, mantendo as colunas fixas visíveis.
+- Documente exceções ao padrão sempre que houver.
+
+**Anti-padrões**
+- Alterar a ordem das colunas sem justificativa funcional clara.
+- Permitir remoção ou ocultação de campos obrigatórios (ID, Name, Description, Actions).
+- Usar nomenclaturas diferentes para colunas equivalentes em tabelas distintas.
+- Adicionar colunas redundantes ou com informações de baixa relevância.
+
+**Acessibilidade**
+- Assegure que a ordem de leitura assistida siga a mesma ordem visual das colunas.
+- Utilize `<th scope="col">` em cabeçalhos de tabela para leitores de tela.
+- Garanta contraste adequado nos textos das colunas, principalmente para informações críticas.
+
+**Referências**
+- [Nielsen Norman Group – Tables UI Design](https://www.nngroup.com/articles/tables-ui-design/)
+- [Atlassian – Table guidelines](https://atlassian.design/components/table/usage)
+- [Material Design – Data tables](https://m3.material.io/components/data-tables/guidelines)
+- [Gov.uk – Table guidance](https://design-system.service.gov.uk/components/table/)
