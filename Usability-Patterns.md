@@ -67,3 +67,36 @@ ao_criar_entidade_sucesso(entidade):
             {tipo: "botao", texto: "Ação extra", onClick: acaoRelevante} //opcional
         ]
     )
+
+## Boas Práticas
+
+- Utilize linguagem clara e positiva na mensagem.
+- Inclua sempre o nome ou identificador da entidade criada.
+- Garanta que o link leva diretamente ao objeto recém-criado.
+- Mostre ações extra apenas quando houver contexto claro.
+- Permita fechar o toast manualmente.
+- Certifique-se de que usuários de leitores de tela também recebem o feedback.
+
+---
+
+## Anti-padrões
+
+- Não deixe o usuário sem feedback após criar algo.
+- Evite mensagens genéricas (“Sucesso!”) sem contexto.
+- Não force múltiplas notificações, agrupe quando possível.
+- Nunca apresente links ou botões “quebrados”.
+
+---
+
+## Acessibilidade
+
+- Utilize `<aria-live="polite">` em componentes de toast para leitores de tela.
+- Verifique contraste entre cores de fundo, ícone e texto.
+- Permita navegação por teclado até os botões de ação.
+
+---
+
+## Referências
+
+- [Material Design - Snackbars](https://m3.material.io/components/snackbar/specs)
+- [Nielsen Norman Group - Notificações e Feedback](https://www.nngroup.com/articles/notification-design/)
