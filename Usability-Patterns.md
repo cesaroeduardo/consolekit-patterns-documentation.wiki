@@ -89,3 +89,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 ## Referências
 
 - [Atlassian - Success messages](https://atlassian.design/foundations/content/designing-messages/success-messages)
+
+---
+
+# Outro Padrão
