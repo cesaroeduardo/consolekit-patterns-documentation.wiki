@@ -29,7 +29,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 ## Exemplo Visual
 
-<img width="2878" height="1562" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
+<img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
 
 ## Comportamento Esperado
 
