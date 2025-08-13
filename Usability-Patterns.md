@@ -2,8 +2,6 @@
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
 
----
-
 ## Sumário
 
 - [Descrição](#descrição)
@@ -17,33 +15,23 @@
 - [Acessibilidade](#acessibilidade)
 - [Referências](#referências)
 
----
-
 ## Descrição
 
 Este padrão define o comportamento e a apresentação visual para feedback positivo após a criação bem-sucedida de uma entidade pelo usuário. O sistema deve informar a conclusão da ação, reduzir incertezas e permitir ao usuário acessar facilmente o que foi criado.
 
----
-
 ## Contexto & Problema
 
 Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
-
----
 
 ## Quando Usar
 
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 - Em objetos principais do sistema, onde o usuário possa desejar ver detalhes ou realizar configurações adicionais logo após a criação.
 
----
-
 ## Exemplo Visual
 
 ![Toast de sucesso com link para a entidade e botão de ação opcional](link_para_imagem.png)
 <!-- Substituir pelo caminho da imagem presente no repositório -->
-
----
 
 ## Comportamento Esperado
 
@@ -53,8 +41,6 @@ Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter c
 4. **Botão de ação opcional:** Quando aplicável, mostra um botão com ação relevante (ex: "Iniciar configuração").
 5. **Desaparecimento automático:** O toast se fecha sozinho após alguns segundos ou pode ser fechado manualmente.
 6. **Acessibilidade:** Fornece feedback visual e sonoro (quando ativado via configurações).
-
----
 
 ## Pseudocódigo
 
@@ -77,8 +63,6 @@ ao_criar_entidade_sucesso(entidade):
 - Permita fechar o toast manualmente.
 - Certifique-se de que usuários de leitores de tela também recebem o feedback.
 
----
-
 ## Anti-padrões
 
 - Não deixe o usuário sem feedback após criar algo.
@@ -86,15 +70,11 @@ ao_criar_entidade_sucesso(entidade):
 - Não force múltiplas notificações, agrupe quando possível.
 - Nunca apresente links ou botões “quebrados”.
 
----
-
 ## Acessibilidade
 
 - Utilize `<aria-live="polite">` em componentes de toast para leitores de tela.
 - Verifique contraste entre cores de fundo, ícone e texto.
 - Permita navegação por teclado até os botões de ação.
-
----
 
 ## Referências
 
