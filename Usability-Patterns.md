@@ -44,15 +44,15 @@ Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter c
 
 ## Pseudocódigo
 
-```pseudo
-ao_criar_entidade_sucesso(entidade):
-    mostrar_toast(
-        mensagem = "Entidade 'entidade.nome' criada com sucesso!",
-        acoes = [
-            {tipo: "link", texto: "Ver detalhes", destino: "/entidades/{entidade.id}"},
-            {tipo: "botao", texto: "Ação extra", onClick: acaoRelevante} //opcional
-        ]
-    )
+    pseudo
+    ao_criar_entidade_sucesso(entidade):
+        mostrar_toast(
+            mensagem = "Entidade 'entidade.nome' criada com sucesso!",
+            acoes = [
+                {tipo: "link", texto: "Ver detalhes", destino: "/entidades/{entidade.id}"},
+                {tipo: "botao", texto: "Ação extra", onClick: acaoRelevante} //opcional
+           ]
+        )
 
 ## Boas Práticas
 
