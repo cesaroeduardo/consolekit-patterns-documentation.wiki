@@ -42,15 +42,28 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 ## Pseudocódigo
 
-    pseudo
-    ao_criar_entidade_sucesso(entidade):
-        mostrar_toast(
-            mensagem = "Entidade 'entidade.nome' criada com sucesso!",
-            acoes = [
-                {tipo: "link", texto: "Ver detalhes", destino: "/entidades/{entidade.id}"},
-                {tipo: "botao", texto: "Ação extra", onClick: acaoRelevante} //opcional
-           ]
-        )
+    const handleToast = (response) => {
+      const toast = {
+        feedback: response.feedback,
+        actions: {
+          link: {
+             label: 'View Workload',
+             callback: () => response.redirectToUrl(response.urlToEditView)
+          },
+          secondary: {
+            label: 'Copy Workload URL',
+            icon: 'pi pi-copy',
+            animation: {
+              time: 3000,
+              icon: 'pi pi-check',
+              label: 'Copied'
+            },
+            callback: () => props.clipboardWrite(response.domainName)
+          }
+        }
+      }
+      response.showToastWithActions(toast)
+    }
 
 ## Boas Práticas
 
@@ -72,9 +85,8 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 - Utilize `<aria-live="polite">` em componentes de toast para leitores de tela.
 - Verifique contraste entre cores de fundo, ícone e texto.
-- Permita navegação por teclado até os botões de ação.
+- Garanta navegação por teclado até os botões de ação.
 
 ## Referências
 
 - [Atlassian - Success messages](https://atlassian.design/foundations/content/designing-messages/success-messages)
-- 
