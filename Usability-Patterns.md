@@ -15,23 +15,23 @@
 - [Acessibilidade](#acessibilidade)
 - [Referências](#referências)
 
-## * Descrição
+## - Descrição
 
 Este padrão define o comportamento e a apresentação visual para feedback positivo após a criação bem-sucedida de uma entidade pelo usuário. O sistema deve informar a conclusão da ação, reduzir incertezas e permitir ao usuário acessar facilmente o que foi criado.
 
-## Contexto & Problema
+## - Contexto & Problema
 
 Ao criar um item (p.ex: workload, network list, digital certificate), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
 
-## Quando Usar
+## - Quando Usar
 
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 
-## Exemplo Visual
+## - Exemplo Visual
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
 
-## Comportamento Esperado
+## - Comportamento Esperado
 
 1. **Exibição de toast de sucesso:** O sistema mostra um toast (notificação temporária) afirmando que a criação foi realizada.
 2. **Mensagem clara:** “Entidade criada com sucesso!” ou equivalente, contendo o nome da entidade.
@@ -39,7 +39,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 4. **Botão de ação opcional:** Quando aplicável, mostra um botão com ação relevante (ex: "Iniciar configuração").
 5. **Desaparecimento automático:** O toast se fecha sozinho após alguns segundos ou pode ser fechado manualmente.
 
-## Pseudocódigo
+## - Pseudocódigo
 
     const handleToast = (response) => {
       const toast = {
@@ -64,7 +64,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
       response.showToastWithActions(toast)
     }
 
-## Boas Práticas
+## - Boas Práticas
 
 - Utilize linguagem clara, positiva e direta na mensagem.
 - Inclua sempre o nome ou identificador da entidade criada.
@@ -73,20 +73,20 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 - Permita fechar o toast manualmente.
 - Certifique-se de que usuários de leitores de tela também recebem o feedback.
 
-## Anti-padrões
+## - Anti-padrões
 
 - Não deixe o usuário sem feedback após criar algo.
 - Evite mensagens genéricas (“Sucesso!”) sem contexto ou mensagens muito longas.
 - Não force múltiplas notificações, agrupe quando possível.
 - Nunca apresente links ou botões “quebrados”.
 
-## Acessibilidade
+## - Acessibilidade
 
 - Utilize `<aria-live="polite">` em componentes de toast para leitores de tela.
 - Verifique contraste entre cores de fundo, ícone e texto.
 - Garanta navegação por teclado até os botões de ação.
 
-## Referências
+### - Referências
 
 - [Atlassian - Success messages](https://atlassian.design/foundations/content/designing-messages/success-messages)
 
