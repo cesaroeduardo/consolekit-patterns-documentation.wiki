@@ -1,7 +1,17 @@
+# Visão geral
+
+Os padrões de UI/UX são diretrizes reutilizáveis que garantem consistência, usabilidade e eficiência em interfaces digitais. Eles ajudam a criar experiências intuitivas, promovem a padronização visual e funcional, e aceleram o trabalho de design e desenvolvimento, sempre focando na melhor experiência para o usuário. 
+
+**Lista de padrões documentados:**
+
+- [#1 Padrão de Criação com Sucesso](#1-padrão-de-criação-com-sucesso)
+- [#2 Padrão de Ordenação de Colunas da Tabela](#2-padrão-de-ordenação-de-colunas-da-tabela)
+
+---
+
 # #1 Padrão de Criação com Sucesso
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
-
 
 ## Sobre
 
@@ -12,6 +22,7 @@ Este padrão define o comportamento e a apresentação visual para feedback posi
 Ao criar um item (p.ex: workload, network list, digital certificate), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
 
 **Quando Usar**
+
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 
 **Exemplo Visual**
@@ -29,27 +40,28 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 **Pseudocódigo**
 
     const handleToast = (response) => {
-      const toast = {
-        feedback: response.feedback,
-        actions: {
-          link: {
-             label: 'View Workload',
-             callback: () => response.redirectToUrl(response.urlToEditView)
-          },
-          secondary: {
-            label: 'Copy Workload URL',
-            icon: 'pi pi-copy',
-            animation: {
-              time: 3000,
-              icon: 'pi pi-check',
-              label: 'Copied'
-            },
-            callback: () => props.clipboardWrite(response.domainName)
-          }
+        const toast = {
+            feedback: response.feedback,
+            actions: {
+                link: {
+                    label: 'View Workload',
+                    callback: () => response.redirectToUrl(response.urlToEditView)
+                },
+                secondary: {
+                    label: 'Copy Workload URL',
+                    icon: 'pi pi-copy',
+                    animation: {
+                        time: 3000,
+                        icon: 'pi pi-check',
+                        label: 'Copied'
+                    },
+                    callback: () => props.clipboardWrite(response.domainName)
+                }
+            }
         }
-      }
-      response.showToastWithActions(toast)
+        response.showToastWithActions(toast)
     }
+
 
 ## Boas Práticas
 
@@ -60,6 +72,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 - Permita fechar o toast manualmente.
 - Certifique-se de que usuários de leitores de tela também recebem o feedback.
 
+
 **Anti-padrões**
 
 - Não deixe o usuário sem feedback após criar algo.
@@ -67,11 +80,13 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 - Não force múltiplas notificações, agrupe quando possível.
 - Nunca apresente links ou botões “quebrados”.
 
+
 **Acessibilidade**
 
 - Utilize `<aria-live="polite">` em componentes de toast para leitores de tela.
 - Verifique contraste entre cores de fundo, ícone e texto.
 - Garanta navegação por teclado até os botões de ação.
+
 
 **Referências**
 
@@ -80,20 +95,24 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 ---
 
 # #2 Padrão de Ordenação de Colunas da Tabela
-
 > Define a ordem e a presença de colunas em tabelas de entidades, adotando um layout consistente para facilitar a busca, comparação e a navegação dos usuários.
 
 ## Sobre
 Este padrão estabelece a sequência recomendada de colunas para tabelas de entidades no sistema. Uma organização padronizada das colunas reduz o tempo de busca, diminui erros, aumenta a previsibilidade e melhora a experiência de navegação dos usuários em listas e tabelas.
 
-**Contexto & Problema**  
+**Contexto & Problema**
+
 Usuários enfrentam inconsistências e confusão quando a disposição das colunas varia entre listas semelhantes. Manter uma ordem fixa e intuitiva das colunas acelera a localização de informações, facilita o entendimento dos dados exibidos e ajuda na execução de ações relacionadas.
 
+
 **Quando Usar**
+
 - Em qualquer tabela ou grade de entidades apresentando informações detalhadas para busca, filtragem ou gestão de dados.
 - Especialmente valioso em listagens administrativas, dashboards e visões de gerenciamento.
 
+
 **Exemplo Visual**
+
 <img width="899" height="488" alt="Tabela - Ordenação Padrão de Colunas" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
 
 
@@ -103,7 +122,7 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
    - ID
    - Name
    - Description
-   - [Other Columns] *(quando aplicável, para entidades que possuem outros dados)*
+   - [Other Columns] _(quando aplicável, para entidades que possuem outros dados)_
    - Last Editor
    - Last Modified
    - Status
@@ -113,6 +132,7 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 4. **Consistência entre componentes:** Listas com entidades semelhantes devem seguir este padrão.
 5. **Personalização restrita:** Caso a personalização de colunas seja permitida, a ordem padrão deve ser sempre o estado inicial e possível de ser restaurada.
 6. **Colunas opcionais:** [Variables] pode ser omitida se não aplicável à entidade.
+
 
 **Pseudocódigo**
 
@@ -126,12 +146,12 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
         { key: 'status', label: 'Status' },
         { key: 'actions', label: 'Actions', fixed: 'end' }
     ];
-
     function renderTable(data, columns = TABLE_COLUMNS) {
         // Garante ordem correta e presença dos campos obrigatórios
         displayHeader(columns.filter(col => !col.optional || dataHasVariables(data)));
         displayRows(data, columns.filter(col => !col.optional || dataHasVariables(data)));
     }
+
 
 ## Boas Práticas
 
@@ -142,18 +162,24 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 - Nos casos de tabelas extensas, permita rolagem horizontal, mantendo as colunas fixas visíveis.
 - Documente exceções ao padrão sempre que houver.
 
+
 **Anti-padrões**
+
 - Alterar a ordem das colunas sem justificativa funcional clara.
 - Permitir remoção ou ocultação de campos obrigatórios (ID, Name, Description, Actions).
 - Usar nomenclaturas diferentes para colunas equivalentes em tabelas distintas.
 - Adicionar colunas redundantes ou com informações de baixa relevância.
 
+
 **Acessibilidade**
+
 - Assegure que a ordem de leitura assistida siga a mesma ordem visual das colunas.
 - Utilize `<th scope="col">` em cabeçalhos de tabela para leitores de tela.
 - Garanta contraste adequado nos textos das colunas, principalmente para informações críticas.
 
+
 **Referências**
+
 - [Nielsen Norman Group – Tables UI Design](https://www.nngroup.com/articles/tables-ui-design/)
 - [Atlassian – Table guidelines](https://atlassian.design/components/table/usage)
 - [Material Design – Data tables](https://m3.material.io/components/data-tables/guidelines)
