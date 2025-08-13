@@ -2,7 +2,8 @@
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
 
-**Descrição**
+
+## Sobre
 
 Este padrão define o comportamento e a apresentação visual para feedback positivo após a criação bem-sucedida de uma entidade pelo usuário. O sistema deve informar a conclusão da ação, reduzir incertezas e permitir ao usuário acessar facilmente o que foi criado.
 
@@ -17,7 +18,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
 
-**Comportamento Esperado**
+## Comportamento Esperado**
 
 1. **Exibição de toast de sucesso:** O sistema mostra um toast (notificação temporária) afirmando que a criação foi realizada.
 2. **Mensagem clara:** “Entidade criada com sucesso!” ou equivalente, contendo o nome da entidade.
@@ -50,7 +51,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
       response.showToastWithActions(toast)
     }
 
-**Boas Práticas**
+## Boas Práticas
 
 - Utilize linguagem clara, positiva e direta na mensagem.
 - Inclua sempre o nome ou identificador da entidade criada.
