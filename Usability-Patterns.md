@@ -38,7 +38,6 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 3. **Link para visualizar:** O toast apresenta um link direto para os detalhes da nova entidade.
 4. **Botão de ação opcional:** Quando aplicável, mostra um botão com ação relevante (ex: "Iniciar configuração").
 5. **Desaparecimento automático:** O toast se fecha sozinho após alguns segundos ou pode ser fechado manualmente.
-6. **Acessibilidade:** Fornece feedback visual e sonoro (quando ativado via configurações).
 
 ## Pseudocódigo
 
