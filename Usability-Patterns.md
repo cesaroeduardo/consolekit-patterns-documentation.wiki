@@ -1,8 +1,8 @@
-# #1 - Padrão de Criação com Sucesso
+# #1 Padrão de Criação com Sucesso
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
 
-## Sumário
+## * Sumário
 
 - [Descrição](#descrição)
 - [Contexto & Problema](#contexto--problema)
@@ -15,7 +15,7 @@
 - [Acessibilidade](#acessibilidade)
 - [Referências](#referências)
 
-## Descrição
+## * Descrição
 
 Este padrão define o comportamento e a apresentação visual para feedback positivo após a criação bem-sucedida de uma entidade pelo usuário. O sistema deve informar a conclusão da ação, reduzir incertezas e permitir ao usuário acessar facilmente o que foi criado.
 
