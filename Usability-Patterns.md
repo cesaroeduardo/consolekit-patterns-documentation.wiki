@@ -180,7 +180,6 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 
 **Referências**
 
-- [Nielsen Norman Group – Tables UI Design](https://www.nngroup.com/articles/tables-ui-design/)
-- [Atlassian – Table guidelines](https://atlassian.design/components/table/usage)
-- [Material Design – Data tables](https://m3.material.io/components/data-tables/guidelines)
+- [Data Tables: Four Major User Tasks](https://www.nngroup.com/articles/data-tables/)
+- [Carboon – Data Table Usage](https://carbondesignsystem.com/components/data-table/usage/)
 - [Gov.uk – Table guidance](https://design-system.service.gov.uk/components/table/)
