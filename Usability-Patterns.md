@@ -21,17 +21,15 @@ Este padrão define o comportamento e a apresentação visual para feedback posi
 
 ## Contexto & Problema
 
-Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
+Ao criar um item (p.ex: workload, network list, digital certificate), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
 
 ## Quando Usar
 
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
-- Em objetos principais do sistema, onde o usuário possa desejar ver detalhes ou realizar configurações adicionais logo após a criação.
 
 ## Exemplo Visual
 
-![Toast de sucesso com link para a entidade e botão de ação opcional](link_para_imagem.png)
-<!-- Substituir pelo caminho da imagem presente no repositório -->
+<img width="1708" height="960" alt="image" src="https://github.com/user-attachments/assets/6e932a98-e4da-421d-94fc-db6c25d59295" />
 
 ## Comportamento Esperado
 
@@ -56,7 +54,7 @@ Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter c
 
 ## Boas Práticas
 
-- Utilize linguagem clara e positiva na mensagem.
+- Utilize linguagem clara, positiva e direta na mensagem.
 - Inclua sempre o nome ou identificador da entidade criada.
 - Garanta que o link leva diretamente ao objeto recém-criado.
 - Mostre ações extra apenas quando houver contexto claro.
@@ -66,7 +64,7 @@ Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter c
 ## Anti-padrões
 
 - Não deixe o usuário sem feedback após criar algo.
-- Evite mensagens genéricas (“Sucesso!”) sem contexto.
+- Evite mensagens genéricas (“Sucesso!”) sem contexto ou mensagens muito longas.
 - Não force múltiplas notificações, agrupe quando possível.
 - Nunca apresente links ou botões “quebrados”.
 
@@ -78,5 +76,5 @@ Ao criar um item (p.ex: workload, projeto, registro), usuários podem não ter c
 
 ## Referências
 
-- [Material Design - Snackbars](https://m3.material.io/components/snackbar/specs)
-- [Nielsen Norman Group - Notificações e Feedback](https://www.nngroup.com/articles/notification-design/)
+- [Atlassian - Success messages](https://atlassian.design/foundations/content/designing-messages/success-messages)
+- 
