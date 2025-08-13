@@ -18,7 +18,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
 
-## Comportamento Esperado**
+## Comportamento Esperado
 
 1. **Exibição de toast de sucesso:** O sistema mostra um toast (notificação temporária) afirmando que a criação foi realizada.
 2. **Mensagem clara:** “Entidade criada com sucesso!” ou equivalente, contendo o nome da entidade.
