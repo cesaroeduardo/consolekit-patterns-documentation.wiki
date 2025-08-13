@@ -39,28 +39,30 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 **Pseudocódigo**
 
-    const handleToast = (response) => {
-        const toast = {
-            feedback: response.feedback,
-            actions: {
-                link: {
-                    label: 'View Workload',
-                    callback: () => response.redirectToUrl(response.urlToEditView)
+```javascript
+const handleToast = (response) => {
+   const toast = {
+        feedback: response.feedback,
+        actions: {
+            link: {
+                label: 'View Workload',
+                callback: () => response.redirectToUrl(response.urlToEditView)
+            },
+            secondary: {
+                label: 'Copy Workload URL',
+                icon: 'pi pi-copy',
+                animation: {
+                    time: 3000,
+                    icon: 'pi pi-check',
+                    label: 'Copied'
                 },
-                secondary: {
-                    label: 'Copy Workload URL',
-                    icon: 'pi pi-copy',
-                    animation: {
-                        time: 3000,
-                        icon: 'pi pi-check',
-                        label: 'Copied'
-                    },
-                    callback: () => props.clipboardWrite(response.domainName)
-                }
+                callback: () => props.clipboardWrite(response.domainName)
             }
         }
-        response.showToastWithActions(toast)
     }
+    response.showToastWithActions(toast)
+}
+```
 
 
 ## Boas Práticas
@@ -136,21 +138,89 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 
 **Pseudocódigo**
 
-    const TABLE_COLUMNS = [
-        { key: 'id', label: 'ID', fixed: true },
-        { key: 'name', label: 'Name', fixed: true },
-        { key: 'description', label: 'Description', fixed: true },
-        { key: 'variables', label: 'Variables', optional: true },
-        { key: 'lastEditor', label: 'Last Editor' },
-        { key: 'lastModified', label: 'Last Modified' },
-        { key: 'status', label: 'Status' },
-        { key: 'actions', label: 'Actions', fixed: 'end' }
-    ];
-    function renderTable(data, columns = TABLE_COLUMNS) {
-        // Garante ordem correta e presença dos campos obrigatórios
-        displayHeader(columns.filter(col => !col.optional || dataHasVariables(data)));
-        displayRows(data, columns.filter(col => !col.optional || dataHasVariables(data)));
+```javascript
+const getColumns = computed(() => {
+  return [
+    {
+      field: 'id',
+      header: 'ID',
+      filterPath: 'id',
+      sortField: 'id'
+    },
+    {
+      field: 'name',
+      header: 'Name',
+      filterPath: 'name.text',
+      type: 'component',
+      component: (columnData) => {
+        return columnBuilder({
+          data: columnData,
+          columnAppearance: 'text-with-tag'
+        })
+      }
+    },
+    {
+      field: 'domains',
+      header: 'Domains',
+      filterPath: 'domains',
+      disableSort: true,
+      type: 'component',
+      component: (columnData) => {
+        return columnBuilder({
+          data: columnData,
+          columnAppearance: 'expand-column'
+        })
+      }
+    },
+    {
+      field: 'workloadHostname',
+      header: domainNameColumn.value, // "Workload Domain"
+      filterPath: 'workloadHostname',
+      disableSort: true,
+      type: 'component',
+      component: (columnData) => {
+        return columnBuilder({
+          data: columnData,
+          columnAppearance: 'text-with-clipboard',
+          dependencies: {
+            copyContentService: Helpers.clipboardWrite
+          }
+        })
+      }
+    },
+    {
+      field: 'infrastructure',
+      header: 'Infrastructure',
+      filterPath: 'infrastructure',
+      sortField: 'infrastructure'
+    },
+    {
+      field: 'active',
+      sortField: 'active',
+      header: 'Status',
+      filterPath: 'active',
+      type: 'component',
+      component: (columnData) =>
+        columnBuilder({
+          data: columnData,
+          columnAppearance: 'tag'
+        })
+    },
+    {
+      field: 'lastModified',
+      header: 'Last Modified',
+      filterPath: 'lastModified',
+      sortField: 'lastModified'
+    },
+    {
+      field: 'lastEditor',
+      header: 'Last Editor',
+      filterPath: 'lastEditor',
+      sortField: 'lastEditor'
     }
+  ]
+})
+```
 
 
 ## Boas Práticas
