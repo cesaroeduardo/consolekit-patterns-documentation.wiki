@@ -2,20 +2,7 @@
 
 > Exibe uma notificação (toast) indicando o sucesso da criação de uma nova entidade no sistema. Disponibiliza um link para visualizar os detalhes da entidade criada e, opcionalmente, um botão para ação adicional relevante (ex: começar configuração).
 
-## - Sumário
-
-- [Descrição](#descrição)
-- [Contexto & Problema](#contexto--problema)
-- [Quando Usar](#quando-usar)
-- [Exemplo Visual](#exemplo-visual)
-- [Comportamento Esperado](#comportamento-esperado)
-- [Pseudocódigo](#pseudocódigo)
-- [Boas Práticas](#boas-práticas)
-- [Anti-padrões](#anti-padrões)
-- [Acessibilidade](#acessibilidade)
-- [Referências](#referências)
-
-## - Descrição
+**Descrição**
 
 Este padrão define o comportamento e a apresentação visual para feedback positivo após a criação bem-sucedida de uma entidade pelo usuário. O sistema deve informar a conclusão da ação, reduzir incertezas e permitir ao usuário acessar facilmente o que foi criado.
 
@@ -24,7 +11,6 @@ Este padrão define o comportamento e a apresentação visual para feedback posi
 Ao criar um item (p.ex: workload, network list, digital certificate), usuários podem não ter certeza sobre o sucesso da operação. Notificações genéricas ou ausência de feedback aumentam a insegurança e dificultam encontrar rapidamente a nova entidade.
 
 **Quando Usar**
-
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 
 **Exemplo Visual**
