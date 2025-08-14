@@ -25,6 +25,11 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 
+**Componentes Usados**
+
+- Toast (Block Console Kit)
+
+
 **Exemplo Visual**
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
@@ -37,7 +42,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 4. **Botão de ação opcional:** Quando aplicável, mostra um botão com ação relevante (ex: "Iniciar configuração").
 5. **Desaparecimento automático:** O toast se fecha sozinho após alguns segundos ou pode ser fechado manualmente.
 
-**Pseudocódigo**
+**Código**
 
 ```javascript
 const handleToast = (response) => {
