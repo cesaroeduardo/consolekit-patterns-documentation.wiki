@@ -25,7 +25,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 
 - Após a conclusão bem-sucedida de ações de criação (CRUD - Create).
 
-**Componentes Usados**
+**Componentes Utilizados**
 
 - Toast (Block Console Kit)
 
@@ -33,6 +33,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 **Exemplo Visual**
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
+_Workloads > Create Workload_
 
 ## Comportamento Esperado
 
@@ -117,10 +118,14 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 - Em qualquer tabela ou grade de entidades apresentando informações detalhadas para busca, filtragem ou gestão de dados.
 - Especialmente valioso em listagens administrativas, dashboards e visões de gerenciamento.
 
+**Componentes Utilizados**
+
+- DataTable (Console Kit Blocks)
 
 **Exemplo Visual**
 
 <img width="899" height="488" alt="Tabela - Ordenação Padrão de Colunas" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
+_Edge Applications_
 
 
 ## Comportamento Esperado
@@ -258,3 +263,71 @@ const getColumns = computed(() => {
 - [Data Tables: Four Major User Tasks](https://www.nngroup.com/articles/data-tables/)
 - [Carboon – Data Table Usage](https://carbondesignsystem.com/components/data-table/usage/)
 - [Gov.uk – Table guidance](https://design-system.service.gov.uk/components/table/)
+
+
+# #3 Padrão de Uso do TabMenu
+
+> TabMenus devem ser usados quando um produto possui diversos tipos de configurações ou entidades subjacentes. Eles servem para segmentar e acessar diferentes subpáginas de forma organizada e intuitiva.
+
+## Sobre
+Este padrão define o uso do componente TabMenu para organizar conteúdos e funcionalidades em diferentes abas, permitindo que o usuário navegue facilmente entre seções relacionadas. Ele é ideal para cenários onde há múltiplas configurações ou entidades que precisam ser acessadas de forma rápida e estruturada.
+
+**Contexto & Problema**  
+Quando um produto apresenta muitas configurações ou entidades relacionadas, exibir todas as informações em uma única página pode sobrecarregar o usuário e dificultar a navegação. O TabMenu resolve esse problema ao segmentar o conteúdo em abas claras e acessíveis.
+
+**Quando Usar**
+- Em produtos com múltiplas configurações ou entidades relacionadas, como Edge Applications ou Edge Firewall.
+- Quando for necessário organizar subpáginas de forma hierárquica e acessível.
+
+**Componentes Utilizados**
+- TabMenu (Console Kit Blocks)
+
+**Exemplo Visual**
+<img width="899" height="488" alt="TabMenu - Exemplo de Uso" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
+_Edge Applications > Edit Edge Application_
+
+## Comportamento Esperado
+1. **Estrutura de navegação clara:** Cada aba deve representar uma subpágina ou funcionalidade distinta.
+2. **Destaque na aba ativa:** A aba atualmente selecionada deve ser visualmente destacada.
+3. **Navegação sem recarregamento:** A troca entre abas deve ser rápida, sem recarregar a página inteira.
+4. **URLs únicas por aba:** Cada aba deve ter uma URL única para permitir compartilhamento e navegação direta.
+5. **Responsividade:** O TabMenu deve se ajustar adequadamente em dispositivos móveis, permitindo rolagem horizontal se necessário.
+
+**Código**
+```javascript
+const tabMenuItems = [
+    { label: 'Main Settings', command: () => navigateTo('/edge-application/main-settings') },
+    { label: 'Origins', command: () => navigateTo('/edge-application/origins') },
+    { label: 'Device Groups', command: () => navigateTo('/edge-application/device-groups') },
+    { label: 'Error Responses', command: () => navigateTo('/edge-application/error-responses') },
+    { label: 'Cache Settings', command: () => navigateTo('/edge-application/cache-settings') },
+    { label: 'Functions Instances', command: () => navigateTo('/edge-application/functions-instances') },
+    { label: 'Rules Engine', command: () => navigateTo('/edge-application/rules-engine') }
+];
+
+// Renderiza o TabMenu
+<TabMenu model={tabMenuItems} activeItem={currentTab} />
+```
+
+## **Boas Práticas**
+- Utilize rótulos curtos e descritivos para as abas.
+- Garanta que a aba ativa seja visualmente destacada.
+- Certifique-se de que cada aba leva a uma funcionalidade ou configuração distinta.
+- Forneça URLs únicas para cada aba, facilitando o compartilhamento e a navegação direta.
+- Teste o comportamento do TabMenu em diferentes tamanhos de tela para garantir responsividade.
+
+## **Anti-padrões**
+- Evite usar TabMenus para páginas com poucas configurações ou informações.
+- Não sobrecarregue o TabMenu com muitas abas; agrupe conteúdos relacionados, se necessário.
+- Não deixe abas inativas ou sem conteúdo claro.
+- Evite mudanças de contexto bruscas ao alternar entre abas.
+
+## **Acessibilidade**
+- Certifique-se de que o TabMenu seja navegável via teclado.
+- Utilize atributos ARIA, como `aria-selected`, para indicar a aba ativa.
+- Garanta contraste adequado entre o texto e o fundo das abas.
+
+## **Referências**
+- [Material Design – Tabs](https://m3.material.io/components/tabs/overview)
+- [Nielsen Norman Group – Tabbed Navigation](https://www.nngroup.com/articles/tabbed-navigation/)
+- [W3C – Tabs Design Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
