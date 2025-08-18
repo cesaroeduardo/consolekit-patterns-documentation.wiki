@@ -33,6 +33,7 @@ Ao criar um item (p.ex: workload, network list, digital certificate), usuários 
 **Exemplo Visual**
 
 <img width="899" height="488" alt="image" src="https://github.com/user-attachments/assets/92bf7da3-2ccf-4e1e-b213-873154b58e25" />
+
 _Workloads > Create Workload_
 
 ## Comportamento Esperado
@@ -125,6 +126,7 @@ Usuários enfrentam inconsistências e confusão quando a disposição das colun
 **Exemplo Visual**
 
 <img width="899" height="488" alt="Tabela - Ordenação Padrão de Colunas" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
+
 _Edge Applications_
 
 
@@ -283,7 +285,8 @@ Quando um produto apresenta muitas configurações ou entidades relacionadas, ex
 - TabMenu (Console Kit Blocks)
 
 **Exemplo Visual**
-<img width="899" height="488" alt="TabMenu - Exemplo de Uso" src="https://github.com/user-attachments/assets/5c4f8f41-71f6-4bd3-a84a-e5440dafdab9" />
+<img width="899" height="488" alt="TabMenu - Exemplo de Uso" src="https://github.com/user-attachments/assets/62cb07d8-22d4-45cd-b2ae-d9bee91f2e37" />
+
 _Edge Applications > Edit Edge Application_
 
 ## Comportamento Esperado
