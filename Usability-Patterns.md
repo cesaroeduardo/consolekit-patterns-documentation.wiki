@@ -1,6 +1,6 @@
 # Visão geral
 
-Os padrões de UI/UX são diretrizes reutilizáveis que garantem consistência, usabilidade e eficiência em interfaces digitais. Eles ajudam a criar experiências intuitivas, promovem a padronização visual e funcional, e aceleram o trabalho de design e desenvolvimento, sempre focando na melhor experiência para o usuário. 
+Os padrões de UI/UX são diretrizes reutilizáveis que garantem consistência, usabilidade e eficiência em interfaces digitais. Eles ajudam a criar experiências intuitivas, promovem a padronização visual e funcional, e aceleram o trabalho de design e desenvolvimento, sempre focando em uma melhor experiência para o usuário. 
 
 **Lista de padrões documentados:**
 
