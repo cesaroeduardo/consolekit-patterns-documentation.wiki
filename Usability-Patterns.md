@@ -6,6 +6,7 @@ Os padrões de UI/UX são diretrizes reutilizáveis que garantem consistência, 
 
 - [#1 Padrão de Criação com Sucesso](#1-padrão-de-criação-com-sucesso)
 - [#2 Padrão de Ordenação de Colunas da Tabela](#2-padrão-de-ordenação-de-colunas-da-tabela)
+- [#3 Padrão de Uso do TabMenu](#3-padrão-de-uso-do-tabmenu)
 
 ---
 
