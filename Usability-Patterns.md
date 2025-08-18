@@ -320,18 +320,18 @@ const tabMenuItems = [
 - Forneça URLs únicas para cada aba, facilitando o compartilhamento e a navegação direta.
 - Teste o comportamento do TabMenu em diferentes tamanhos de tela para garantir responsividade.
 
-## **Anti-padrões**
+**Anti-padrões**
 - Evite usar TabMenus para páginas com poucas configurações ou informações.
 - Não sobrecarregue o TabMenu com muitas abas; agrupe conteúdos relacionados, se necessário.
 - Não deixe abas inativas ou sem conteúdo claro.
 - Evite mudanças de contexto bruscas ao alternar entre abas.
 
-## **Acessibilidade**
+**Acessibilidade**
 - Certifique-se de que o TabMenu seja navegável via teclado.
 - Utilize atributos ARIA, como `aria-selected`, para indicar a aba ativa.
 - Garanta contraste adequado entre o texto e o fundo das abas.
 
-## **Referências**
+**Referências**
 - [Material Design – Tabs](https://m3.material.io/components/tabs/overview)
 - [Nielsen Norman Group – Tabbed Navigation](https://www.nngroup.com/articles/tabbed-navigation/)
 - [W3C – Tabs Design Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
